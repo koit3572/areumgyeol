@@ -1,65 +1,101 @@
-import Image from "next/image";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-[#f8f4ec] text-[#2f2a24]">
+      <section className="mx-auto flex min-h-screen max-w-[1400px] flex-col px-6 py-10">
+        {/* 헤더 */}
+        <header className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-[-0.04em]">
+              아름결
+            </h1>
+
+            <p className="mt-2 text-sm text-[#8a8175]">
+              기록이 쌓여, 결이 됩니다.
+            </p>
+          </div>
+
+          <button className="rounded-full border border-[#ded6ca] bg-white px-5 py-2 text-sm transition hover:bg-[#f3eee5]">
+            시작하기
+          </button>
+        </header>
+
+        {/* 메인 */}
+        <div className="mt-10 grid flex-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          {/* 좌측 카드 */}
+          <div className="rounded-[32px] border border-[#e7dfd3] bg-[#fffaf3] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-[#8a8175]">오늘의 흐름</p>
+
+                <h2 className="mt-2 text-2xl font-semibold">5월 11일</h2>
+              </div>
+
+              <div className="flex gap-2">
+                <div className="h-3 w-3 rounded-full bg-[#93a285]" />
+                <div className="h-3 w-3 rounded-full bg-[#d7b38c]" />
+                <div className="h-3 w-3 rounded-full bg-[#b8c7d9]" />
+              </div>
+            </div>
+
+            <div className="mt-10 grid grid-cols-7 gap-3 text-sm">
+              {Array.from({ length: 35 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="aspect-square rounded-2xl border border-[#efe7dc] bg-[#fffdf9] p-3 transition hover:border-[#cfc4b4]"
+                >
+                  <div className="flex h-full flex-col justify-between">
+                    <span className="text-[#5f574d]">{i + 1}</span>
+
+                    <div className="flex gap-1">
+                      {i % 3 === 0 && (
+                        <div className="h-2 w-2 rounded-full bg-[#93a285]" />
+                      )}
+
+                      {i % 4 === 0 && (
+                        <div className="h-2 w-2 rounded-full bg-[#d7b38c]" />
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 우측 */}
+          <div className="flex flex-col gap-6">
+            <div className="rounded-[32px] border border-[#e7dfd3] bg-[#fffaf3] p-6">
+              <p className="text-sm text-[#8a8175]">오늘의 기록</p>
+
+              <h3 className="mt-3 text-xl font-semibold">
+                작은 기록이 쌓여
+                <br />
+                나만의 결이 됩니다.
+              </h3>
+            </div>
+
+            <div className="rounded-[32px] border border-[#e7dfd3] bg-[#fffaf3] p-6">
+              <div className="flex items-center justify-between">
+                <p className="font-medium">오늘의 루틴</p>
+
+                <span className="text-sm text-[#8a8175]">3/5 완료</span>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                {["영어 단어 30개", "운동 30분", "독서 20분"].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center justify-between rounded-2xl bg-[#f6f1e8] px-4 py-3"
+                  >
+                    <span>{item}</span>
+
+                    <div className="h-5 w-5 rounded-full border border-[#b8ad9d]" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
